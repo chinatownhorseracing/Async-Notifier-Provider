@@ -5,7 +5,7 @@ part 'activity.freezed.dart';
 part 'activity.g.dart';
 
 @freezed
-class Activity with _$Activity {
+abstract class Activity with _$Activity {
   const factory Activity({
     required String activity,
     required double availability,
@@ -23,17 +23,17 @@ class Activity with _$Activity {
       _$ActivityFromJson(json);
 
   factory Activity.empty() => const Activity(
-        activity: '',
-        availability: 0.0,
-        type: '',
-        participants: 0,
-        price: 0.0,
-        accessibility: '',
-        duration: '',
-        kidFriendly: false,
-        link: '',
-        key: '',
-      );
+    activity: '',
+    availability: 0.0,
+    type: '',
+    participants: 0,
+    price: 0.0,
+    accessibility: '',
+    duration: '',
+    kidFriendly: false,
+    link: '',
+    key: '',
+  );
 }
 
 final activityTypes = [
@@ -43,5 +43,5 @@ final activityTypes = [
   "charity",
   "cooking",
   "relaxation",
-  "busywork"
+  "busywork",
 ];
