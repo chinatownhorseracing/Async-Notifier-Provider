@@ -1,0 +1,87 @@
+import 'dart:nativewrappers/_internal/vm/lib/math_patch.dart';
+
+import 'package:bulleted_list/bulleted_list.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:async_notifier_provider/models/activity.dart';
+import 'package:async_notifier_provider/pages/async_activity/async_activity_provder.dart';
+
+class AsyncActivityPage extends ConsumerWidget {
+  const AsyncActivityPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final activityState = ref.watch(asyncActivityProvider);
+    print(activityState);
+    print(
+      'isLoading: ${activityState.isLoading}, isRefreshing: ${activityState.isRefreshing}, isReloading: ${activityState.isReloading}',
+    );
+    print(
+      'hasValue: ${activityState.hasValue}, hasError: ${activityState.hasError}',
+    );
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('AsyncActivityProvider '),
+      ),
+      body: activityState.when(
+        data: (activity) => ActivityWidget(activity: activity),
+        error: (e, st) => Center(
+          child: Text(
+            e.toString(),
+            style: const TextStyle(
+              fontSize: 20,
+              color: Colors.red,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        loading: () => const Center(
+          child: CircularProgressIndicator(),
+        ),
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          final randomNumber = Random()
+        },
+        label: label,
+      ),
+    );
+  }
+}
+
+class ActivityWidget extends StatelessWidget {
+  final Activity activity;
+
+  const ActivityWidget({
+    Key? key,
+    required this.activity,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(25),
+      child: Column(
+        children: [
+          Text(
+            activity.type,
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+          const Divider(),
+          BulletedList(
+            listItems: [
+              'activity: ${activity.activity}',
+              'accessibility: ${activity.accessibility}',
+              'participants: ${activity.participants}',
+              'price: ${activity.price}',
+              'key: ${activity.key}',
+            ],
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+        ],
+      ),
+    );
+  }
+}

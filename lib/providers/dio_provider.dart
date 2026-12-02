@@ -7,7 +7,7 @@ part 'dio_provider.g.dart';
 Dio dio(Ref ref) {
   return Dio(
     BaseOptions(
-      baseUrl: 'https://bored-api.appbrewery.com/filter',
+      baseUrl: 'https://bored.api.lewagon.com/api/activity',
     ),
   );
 }
