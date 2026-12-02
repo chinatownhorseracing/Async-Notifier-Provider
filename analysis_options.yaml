@@ -1,0 +1,19 @@
+include: package:flutter_lints/flutter.yaml
+
+plugins:
+  riverpod_lint: 3.1.4
+
+formatter:
+  trailing_commas: preserve
+
+linter:
+  rules:
+    prefer_const_constructors: true
+    avoid_print: false
+
+analyzer:
+  errors:
+    invalid_annotation_target: ignore
+  exclude:
+    - '**/*.g.dart'
+    - '**/*freezed.dart'
