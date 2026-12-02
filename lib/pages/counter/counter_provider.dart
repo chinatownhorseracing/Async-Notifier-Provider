@@ -19,7 +19,7 @@ class Counter extends AsyncNotifier<int> {
 
     try {
       await waitSecond();
-      throw 'Fail to increment';
+      // throw 'Fail to increment';
       state = AsyncData(state.value! + 1);
     } catch (error, stackTrace) {
       state = AsyncError(error, stackTrace);
