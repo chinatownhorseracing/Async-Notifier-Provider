@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'dart:math';
 
 import 'package:async_notifier_provider/models/activity.dart';
-import 'package:async_notifier_provider/pages/async_activity/async_activity_provder.dart';
+import 'package:async_notifier_provider/pages/async_activity/async_activity_provider.dart';
 
 class AsyncActivityPage extends ConsumerWidget {
   const AsyncActivityPage({super.key});

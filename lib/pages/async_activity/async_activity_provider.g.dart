@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'async_activity_provder.dart';
+part of 'async_activity_provider.dart';
 
 // **************************************************************************
 // RiverpodGenerator
