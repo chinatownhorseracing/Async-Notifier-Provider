@@ -1,8 +1,7 @@
-import 'dart:nativewrappers/_internal/vm/lib/math_patch.dart';
-
 import 'package:bulleted_list/bulleted_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:math';
 
 import 'package:async_notifier_provider/models/activity.dart';
 import 'package:async_notifier_provider/pages/async_activity/async_activity_provder.dart';
@@ -43,9 +42,15 @@ class AsyncActivityPage extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          final randomNumber = Random()
+          final randomNumber = Random().nextInt(activityTypes.length);
+          ref
+              .read(asyncActivityProvider.notifier)
+              .fetchActivity(activityTypes[randomNumber]);
         },
-        label: label,
+        label: Text(
+          'New Activity',
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
       ),
     );
   }
