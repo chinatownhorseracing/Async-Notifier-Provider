@@ -1,3 +1,4 @@
+import 'package:async_notifier_provider/extensions/async_value_xx.dart';
 import 'package:bulleted_list/bulleted_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,14 +12,13 @@ class AsyncActivityPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen<AsyncValue<Activity>>(
+      asyncActivityProvider,
+      (previous, next) {},
+    );
     final activityState = ref.watch(asyncActivityProvider);
-    print(activityState);
-    print(
-      'isLoading: ${activityState.isLoading}, isRefreshing: ${activityState.isRefreshing}, isReloading: ${activityState.isReloading}',
-    );
-    print(
-      'hasValue: ${activityState.hasValue}, hasError: ${activityState.hasError}',
-    );
+    print(activityState.toStr);
+    print(activityState.props);
 
     return Scaffold(
       appBar: AppBar(
