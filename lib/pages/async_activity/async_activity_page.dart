@@ -14,7 +14,18 @@ class AsyncActivityPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen<AsyncValue<Activity>>(
       asyncActivityProvider,
-      (previous, next) {},
+      (previous, next) {
+        if (next.hasError && !next.isLoading) {
+          showDialog(
+            context: context,
+            builder: (context) {
+              return AlertDialog(
+                content: Text(next.error.toString()),
+              );
+            },
+          );
+        }
+      },
     );
     final activityState = ref.watch(asyncActivityProvider);
     print(activityState.toStr);
@@ -25,10 +36,11 @@ class AsyncActivityPage extends ConsumerWidget {
         title: const Text('AsyncActivityProvider '),
       ),
       body: activityState.when(
+        skipError: true,
         data: (activity) => ActivityWidget(activity: activity),
-        error: (e, st) => Center(
+        error: (e, st) => const Center(
           child: Text(
-            e.toString(),
+            'Get some activity',
             style: const TextStyle(
               fontSize: 20,
               color: Colors.red,
