@@ -7,8 +7,9 @@ import 'widgets/custom_button.dart';
 
 void main() {
   runApp(
-    const ProviderScope(
-      child: MyApp(),
+    ProviderScope(
+      retry: (retryCount, error) => null,
+      child: const MyApp(),
     ),
   );
 }

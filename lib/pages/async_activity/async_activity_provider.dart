@@ -16,6 +16,12 @@ class AsyncActivity extends _$AsyncActivity {
   }
 
   Future<Activity> getActivity(String activityType) async {
+    if (_errorCounter++ % 2 != 1) {
+      await Future.delayed(
+        const Duration(seconds: 1),
+      );
+      throw 'Fail to fetch activity';
+    }
     final response = await ref.read(dioProvider).get('?type=$activityType');
     return Activity.fromJson(response.data);
   }
@@ -24,12 +30,6 @@ class AsyncActivity extends _$AsyncActivity {
     state = const AsyncValue.loading();
 
     state = await AsyncValue.guard(() async {
-      if (_errorCounter++ % 2 != 1) {
-        await Future.delayed(
-          const Duration(seconds: 1),
-        );
-        throw 'Fail to fetch activity';
-      }
       return getActivity(activityType);
     });
   }

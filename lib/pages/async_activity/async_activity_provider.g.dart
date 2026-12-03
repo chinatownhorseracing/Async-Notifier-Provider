@@ -33,7 +33,7 @@ final class AsyncActivityProvider
   AsyncActivity create() => AsyncActivity();
 }
 
-String _$asyncActivityHash() => r'1fddc62e8699b18551fefd158f3213982c180d29';
+String _$asyncActivityHash() => r'2785baf63226b8d9808d66aaf2f95eb86947f288';
 
 abstract class _$AsyncActivity extends $AsyncNotifier<Activity> {
   FutureOr<Activity> build();
