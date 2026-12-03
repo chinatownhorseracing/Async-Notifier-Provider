@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Activity implements DiagnosticableTreeMixin {
 
- String get activity; double get availability; String get type; int get participants; double get price; String get accessibility; String get duration; bool get kidFriendly; String get link; String get key;
+ String get activity; double get accessibility; String get type; int get participants; double get price; String get key;
 /// Create a copy of Activity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,21 +30,21 @@ $ActivityCopyWith<Activity> get copyWith => _$ActivityCopyWithImpl<Activity>(thi
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'Activity'))
-    ..add(DiagnosticsProperty('activity', activity))..add(DiagnosticsProperty('availability', availability))..add(DiagnosticsProperty('type', type))..add(DiagnosticsProperty('participants', participants))..add(DiagnosticsProperty('price', price))..add(DiagnosticsProperty('accessibility', accessibility))..add(DiagnosticsProperty('duration', duration))..add(DiagnosticsProperty('kidFriendly', kidFriendly))..add(DiagnosticsProperty('link', link))..add(DiagnosticsProperty('key', key));
+    ..add(DiagnosticsProperty('activity', activity))..add(DiagnosticsProperty('accessibility', accessibility))..add(DiagnosticsProperty('type', type))..add(DiagnosticsProperty('participants', participants))..add(DiagnosticsProperty('price', price))..add(DiagnosticsProperty('key', key));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Activity&&(identical(other.activity, activity) || other.activity == activity)&&(identical(other.availability, availability) || other.availability == availability)&&(identical(other.type, type) || other.type == type)&&(identical(other.participants, participants) || other.participants == participants)&&(identical(other.price, price) || other.price == price)&&(identical(other.accessibility, accessibility) || other.accessibility == accessibility)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.kidFriendly, kidFriendly) || other.kidFriendly == kidFriendly)&&(identical(other.link, link) || other.link == link)&&(identical(other.key, key) || other.key == key));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Activity&&(identical(other.activity, activity) || other.activity == activity)&&(identical(other.accessibility, accessibility) || other.accessibility == accessibility)&&(identical(other.type, type) || other.type == type)&&(identical(other.participants, participants) || other.participants == participants)&&(identical(other.price, price) || other.price == price)&&(identical(other.key, key) || other.key == key));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,activity,availability,type,participants,price,accessibility,duration,kidFriendly,link,key);
+int get hashCode => Object.hash(runtimeType,activity,accessibility,type,participants,price,key);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'Activity(activity: $activity, availability: $availability, type: $type, participants: $participants, price: $price, accessibility: $accessibility, duration: $duration, kidFriendly: $kidFriendly, link: $link, key: $key)';
+  return 'Activity(activity: $activity, accessibility: $accessibility, type: $type, participants: $participants, price: $price, key: $key)';
 }
 
 
@@ -55,7 +55,7 @@ abstract mixin class $ActivityCopyWith<$Res>  {
   factory $ActivityCopyWith(Activity value, $Res Function(Activity) _then) = _$ActivityCopyWithImpl;
 @useResult
 $Res call({
- String activity, double availability, String type, int participants, double price, String accessibility, String duration, bool kidFriendly, String link, String key
+ String activity, double accessibility, String type, int participants, double price, String key
 });
 
 
@@ -72,18 +72,14 @@ class _$ActivityCopyWithImpl<$Res>
 
 /// Create a copy of Activity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? activity = null,Object? availability = null,Object? type = null,Object? participants = null,Object? price = null,Object? accessibility = null,Object? duration = null,Object? kidFriendly = null,Object? link = null,Object? key = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? activity = null,Object? accessibility = null,Object? type = null,Object? participants = null,Object? price = null,Object? key = null,}) {
   return _then(Activity(
 activity: null == activity ? _self.activity : activity // ignore: cast_nullable_to_non_nullable
-as String,availability: null == availability ? _self.availability : availability // ignore: cast_nullable_to_non_nullable
+as String,accessibility: null == accessibility ? _self.accessibility : accessibility // ignore: cast_nullable_to_non_nullable
 as double,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String,participants: null == participants ? _self.participants : participants // ignore: cast_nullable_to_non_nullable
 as int,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as double,accessibility: null == accessibility ? _self.accessibility : accessibility // ignore: cast_nullable_to_non_nullable
-as String,duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
-as String,kidFriendly: null == kidFriendly ? _self.kidFriendly : kidFriendly // ignore: cast_nullable_to_non_nullable
-as bool,link: null == link ? _self.link : link // ignore: cast_nullable_to_non_nullable
-as String,key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
+as double,key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -169,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String activity,  double availability,  String type,  int participants,  double price,  String accessibility,  String duration,  bool kidFriendly,  String link,  String key)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String activity,  double accessibility,  String type,  int participants,  double price,  String key)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Activity() when $default != null:
-return $default(_that.activity,_that.availability,_that.type,_that.participants,_that.price,_that.accessibility,_that.duration,_that.kidFriendly,_that.link,_that.key);case _:
+return $default(_that.activity,_that.accessibility,_that.type,_that.participants,_that.price,_that.key);case _:
   return orElse();
 
 }
@@ -190,10 +186,10 @@ return $default(_that.activity,_that.availability,_that.type,_that.participants,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String activity,  double availability,  String type,  int participants,  double price,  String accessibility,  String duration,  bool kidFriendly,  String link,  String key)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String activity,  double accessibility,  String type,  int participants,  double price,  String key)  $default,) {final _that = this;
 switch (_that) {
 case _Activity():
-return $default(_that.activity,_that.availability,_that.type,_that.participants,_that.price,_that.accessibility,_that.duration,_that.kidFriendly,_that.link,_that.key);case _:
+return $default(_that.activity,_that.accessibility,_that.type,_that.participants,_that.price,_that.key);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +206,10 @@ return $default(_that.activity,_that.availability,_that.type,_that.participants,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String activity,  double availability,  String type,  int participants,  double price,  String accessibility,  String duration,  bool kidFriendly,  String link,  String key)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String activity,  double accessibility,  String type,  int participants,  double price,  String key)?  $default,) {final _that = this;
 switch (_that) {
 case _Activity() when $default != null:
-return $default(_that.activity,_that.availability,_that.type,_that.participants,_that.price,_that.accessibility,_that.duration,_that.kidFriendly,_that.link,_that.key);case _:
+return $default(_that.activity,_that.accessibility,_that.type,_that.participants,_that.price,_that.key);case _:
   return null;
 
 }
@@ -225,18 +221,14 @@ return $default(_that.activity,_that.availability,_that.type,_that.participants,
 @JsonSerializable()
 
 class _Activity with DiagnosticableTreeMixin implements Activity {
-  const _Activity({required this.activity, required this.availability, required this.type, required this.participants, required this.price, required this.accessibility, required this.duration, required this.kidFriendly, required this.link, required this.key});
+  const _Activity({required this.activity, required this.accessibility, required this.type, required this.participants, required this.price, required this.key});
   factory _Activity.fromJson(Map<String, dynamic> json) => _$ActivityFromJson(json);
 
 @override final  String activity;
-@override final  double availability;
+@override final  double accessibility;
 @override final  String type;
 @override final  int participants;
 @override final  double price;
-@override final  String accessibility;
-@override final  String duration;
-@override final  bool kidFriendly;
-@override final  String link;
 @override final  String key;
 
 /// Create a copy of Activity
@@ -253,21 +245,21 @@ Map<String, dynamic> toJson() {
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'Activity'))
-    ..add(DiagnosticsProperty('activity', activity))..add(DiagnosticsProperty('availability', availability))..add(DiagnosticsProperty('type', type))..add(DiagnosticsProperty('participants', participants))..add(DiagnosticsProperty('price', price))..add(DiagnosticsProperty('accessibility', accessibility))..add(DiagnosticsProperty('duration', duration))..add(DiagnosticsProperty('kidFriendly', kidFriendly))..add(DiagnosticsProperty('link', link))..add(DiagnosticsProperty('key', key));
+    ..add(DiagnosticsProperty('activity', activity))..add(DiagnosticsProperty('accessibility', accessibility))..add(DiagnosticsProperty('type', type))..add(DiagnosticsProperty('participants', participants))..add(DiagnosticsProperty('price', price))..add(DiagnosticsProperty('key', key));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Activity&&(identical(other.activity, activity) || other.activity == activity)&&(identical(other.availability, availability) || other.availability == availability)&&(identical(other.type, type) || other.type == type)&&(identical(other.participants, participants) || other.participants == participants)&&(identical(other.price, price) || other.price == price)&&(identical(other.accessibility, accessibility) || other.accessibility == accessibility)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.kidFriendly, kidFriendly) || other.kidFriendly == kidFriendly)&&(identical(other.link, link) || other.link == link)&&(identical(other.key, key) || other.key == key));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Activity&&(identical(other.activity, activity) || other.activity == activity)&&(identical(other.accessibility, accessibility) || other.accessibility == accessibility)&&(identical(other.type, type) || other.type == type)&&(identical(other.participants, participants) || other.participants == participants)&&(identical(other.price, price) || other.price == price)&&(identical(other.key, key) || other.key == key));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,activity,availability,type,participants,price,accessibility,duration,kidFriendly,link,key);
+int get hashCode => Object.hash(runtimeType,activity,accessibility,type,participants,price,key);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'Activity(activity: $activity, availability: $availability, type: $type, participants: $participants, price: $price, accessibility: $accessibility, duration: $duration, kidFriendly: $kidFriendly, link: $link, key: $key)';
+  return 'Activity(activity: $activity, accessibility: $accessibility, type: $type, participants: $participants, price: $price, key: $key)';
 }
 
 
@@ -278,7 +270,7 @@ abstract mixin class _$ActivityCopyWith<$Res> implements $ActivityCopyWith<$Res>
   factory _$ActivityCopyWith(_Activity value, $Res Function(_Activity) _then) = __$ActivityCopyWithImpl;
 @override @useResult
 $Res call({
- String activity, double availability, String type, int participants, double price, String accessibility, String duration, bool kidFriendly, String link, String key
+ String activity, double accessibility, String type, int participants, double price, String key
 });
 
 
@@ -295,18 +287,14 @@ class __$ActivityCopyWithImpl<$Res>
 
 /// Create a copy of Activity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? activity = null,Object? availability = null,Object? type = null,Object? participants = null,Object? price = null,Object? accessibility = null,Object? duration = null,Object? kidFriendly = null,Object? link = null,Object? key = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? activity = null,Object? accessibility = null,Object? type = null,Object? participants = null,Object? price = null,Object? key = null,}) {
   return _then(_Activity(
 activity: null == activity ? _self.activity : activity // ignore: cast_nullable_to_non_nullable
-as String,availability: null == availability ? _self.availability : availability // ignore: cast_nullable_to_non_nullable
+as String,accessibility: null == accessibility ? _self.accessibility : accessibility // ignore: cast_nullable_to_non_nullable
 as double,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String,participants: null == participants ? _self.participants : participants // ignore: cast_nullable_to_non_nullable
 as int,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as double,accessibility: null == accessibility ? _self.accessibility : accessibility // ignore: cast_nullable_to_non_nullable
-as String,duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
-as String,kidFriendly: null == kidFriendly ? _self.kidFriendly : kidFriendly // ignore: cast_nullable_to_non_nullable
-as bool,link: null == link ? _self.link : link // ignore: cast_nullable_to_non_nullable
-as String,key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
+as double,key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

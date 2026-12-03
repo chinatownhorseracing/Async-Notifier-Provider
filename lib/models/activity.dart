@@ -8,14 +8,10 @@ part 'activity.g.dart';
 abstract class Activity with _$Activity {
   const factory Activity({
     required String activity,
-    required double availability,
+    required double accessibility,
     required String type,
     required int participants,
     required double price,
-    required String accessibility,
-    required String duration,
-    required bool kidFriendly,
-    required String link,
     required String key,
   }) = _Activity;
 
@@ -24,14 +20,10 @@ abstract class Activity with _$Activity {
 
   factory Activity.empty() => const Activity(
     activity: '',
-    availability: 0.0,
+    accessibility: 0.0,
     type: '',
     participants: 0,
     price: 0.0,
-    accessibility: '',
-    duration: '',
-    kidFriendly: false,
-    link: '',
     key: '',
   );
 }
@@ -40,8 +32,10 @@ final activityTypes = [
   "education",
   "recreational",
   "social",
+  "diy",
   "charity",
   "cooking",
   "relaxation",
+  "music",
   "busywork",
 ];
