@@ -34,9 +34,18 @@ class AsyncActivityPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('AsyncActivityProvider '),
+        actions: [
+          IconButton(
+            onPressed: () {
+              ref.invalidate(asyncActivityProvider);
+            },
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
       ),
       body: activityState.when(
         skipError: true,
+        skipLoadingOnRefresh: false,
         data: (activity) => ActivityWidget(activity: activity),
         error: (e, st) => const Center(
           child: Text(
